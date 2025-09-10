@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lvghter - Music Producer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Righteous&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        :root {
+            --dark-bg: #0d0c11;
+            --primary-purple: #9d4edd;
+            --secondary-purple: #3c096c;
+            --light-gray: #e0e0e0;
+            --dark-gray: #1a1a1d;
+            --font-main: 'Poppins', sans-serif;
+            --font-display: 'Righteous', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--dark-bg);
+            color: var(--light-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global & Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-purple);
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* --- Header / Navigation --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(13, 12, 17, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: background 0.3s ease;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-logo span {
+            color: var(--primary-purple);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-purple);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(13, 12, 17, 0.7), rgba(13, 12, 17, 1)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 7rem;
+            letter-spacing: 5px;
+            color: white;
+            text-shadow: 0 0 10px var(--primary-purple), 0 0 20px var(--primary-purple), 0 0 40px var(--secondary-purple);
+            animation: flicker 3s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow:
+                0 0 4px #fff,
+                0 0 11px #fff,
+                0 0 19px #fff,
+                0 0 40px var(--primary-purple),
+                0 0 80px var(--primary-purple),
+                0 0 90px var(--primary-purple),
+                0 0 100px var(--primary-purple),
+                0 0 150px var(--primary-purple);
+            }
+            20%, 24%, 55% {       
+                text-shadow: none;
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--light-gray);
+        }
+
+        /* --- Music Section --- */
+        #music {
+            position: relative;
+            transition: background-color 1s ease-in-out;
+            padding: 6rem 0;
+            background-color: var(--dark-bg); /* Default background */
+        }
+        
+        .music-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .player-container {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-album-art {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .main-album-art:hover {
+            transform: scale(1.02);
+        }
+        
+        #spotify-embed {
+            border-radius: 12px;
+            width: 100%;
+            height: 152px;
+        }
+        
+        .track-list {
+            list-style: none;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--dark-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .track-item.active {
+            background: var(--secondary-purple);
+            border-left: 5px solid var(--primary-purple);
+        }
+
+        .track-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 4px;
+            margin-right: 1rem;
+        }
+        
+        .track-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+            font-family: var(--font-main);
+            font-weight: 600;
+        }
+        
+        .track-info p {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-purple);
+            box-shadow: 0 0 25px var(--primary-purple);
+            justify-self: center;
+        }
+        
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: var(--dark-gray);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            color: var(--light-gray);
+            font-size: 2rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-purple);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            color: #888;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .music-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .player-container {
+                position: static;
+                margin-bottom: 3rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-image {
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 4rem; }
+            h2 { font-size: 2.5rem; }
+
+            .nav-links {
+                display: none; /* In a real project, you'd add JS for a hamburger menu */
+                /* For this example, we'll just hide them on mobile */
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="nav-logo">lvghter<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#music">Music</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#socials">Socials</a></li>
+            </ul>
+            <div class="mobile-nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content" data-aos="fade-up">
+                <h1>lvghter</h1>
+                <p>Crafting beats from the void.</p>
+            </div>
+        </section>
+
+        <!-- Music Section -->
+        <section id="music">
+            <div class="container">
+                <h2 data-aos="fade-up">Latest Releases</h2>
+                <div class="music-wrapper">
+                    <div class="player-container" data-aos="fade-right">
+                        <img src="https://i.scdn.co/image/ab67616d0000b273b5f0a3c7c25c3b94e8a1f8f7" alt="Album Art" class="main-album-art" id="main-album-art-display">
+                        <iframe id="spotify-embed" src="https://open.spotify.com/embed/track/3n3Ppam7vgaVa1iaRUc9Lp?utm_source=generator" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+
+                    <ul class="track-list" data-aos="fade-left">
+                        <!-- TRACK 1 -->
+                        <li class="track-item active" 
+                            data-spotify-uri="spotify:track:3n3Ppam7vgaVa1iaRUc9Lp" 
+                            data-img-src="https://i.scdn.co/image/ab67616d0000b273b5f0a3c7c25c3b94e8a1f8f7">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273b5f0a3c7c25c3b94e8a1f8f7" alt="Blinding Lights album art">
+                            <div class="track-info">
+                                <h3>Blinding Lights</h3>
+                                <p>The Weeknd</p>
+                            </div>
+                        </li>
+                        <!-- TRACK 2 -->
+                        <li class="track-item" 
+                            data-spotify-uri="spotify:track:0VjIjW4GlUZAMYd2vXMi3b" 
+                            data-img-src="https://i.scdn.co/image/ab67616d0000b273e90f2de2d8c5587f0b5e0241">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273e90f2de2d8c5587f0b5e0241" alt="God's Plan album art">
+                            <div class="track-info">
+                                <h3>God's Plan</h3>
+                                <p>Drake</p>
+                            </div>
+                        </li>
+                        <!-- TRACK 3 -->
+                        <li class="track-item" 
+                            data-spotify-uri="spotify:track:7qiZfU4dY1lWllzX7mPBI3" 
+                            data-img-src="https://i.scdn.co/image/ab67616d0000b273a042918a8a3a23a3c990a2a4">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273a042918a8a3a23a3c990a2a4" alt="Shape of You album art">
+                            <div class="track-info">
+                                <h3>Shape of You</h3>
+                                <p>Ed Sheeran</p>
+                            </div>
+                        </li>
+                        <!-- TRACK 4 -->
+                        <li class="track-item"
+                            data-spotify-uri="spotify:track:0ofbQMrRDsUaVKq2mGLEAb"
+                            data-img-src="https://i.scdn.co/image/ab67616d0000b273da5d5a81ab924d4e3215b71c">
+                             <img src="https://i.scdn.co/image/ab67616d0000b273da5d5a81ab924d4e3215b71c" alt="Sunflower album art">
+                             <div class="track-info">
+                                 <h3>Sunflower</h3>
+                                 <p>Post Malone, Swae Lee</p>
+                             </div>
+                        </li>
+                         <!-- TRACK 5 -->
+                         <li class="track-item"
+                            data-spotify-uri="spotify:track:4r6eNCK7Q1EzZG2zNcryyA"
+                            data-img-src="https://i.scdn.co/image/ab67616d0000b2736c43311f440026e492570a2a">
+                             <img src="https://i.scdn.co/image/ab67616d0000b2736c43311f440026e492570a2a" alt="Uptown Funk album art">
+                             <div class="track-info">
+                                 <h3>Uptown Funk</h3>
+                                 <p>Mark Ronson, Bruno Mars</p>
+                             </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2 data-aos="fade-up">About lvghter</h2>
+                <div class="about-content">
+                    <img src="https://images.unsplash.com/photo-1598387993441-a0280a22146a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Picture of the artist lvghter" class="about-image" data-aos="zoom-in">
+                    <div class="about-text" data-aos="fade-left">
+                        <h3>The Architect of Atmosphere.</h3>
+                        <p>
+                            lvghter is a sonic visionary who paints with frequencies and sculpts with sound. From the neon-drenched streets of synthwave to the deep, resonant heart of trap, lvghter's productions are more than just songs—they are immersive experiences.
+                        </p>
+                        <p>
+                            Starting in a humble bedroom studio, fueled by a passion for creating worlds out of melodies, lvghter has honed a unique style that is both nostalgic and futuristic. Each track is a carefully constructed narrative, blending intricate rhythms, haunting melodies, and basslines that resonate with the soul. Inspired by late-night drives, cyberpunk aesthetics, and the raw emotion of the human experience, lvghter invites you to lose yourself in the sound.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="socials" class="footer">
+        <div class="container">
+            <div class="social-icons" data-aos="fade-up">
+                <a href="#" target="_blank"><i class="fab fa-spotify"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-soundcloud"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2023 lvghter. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- ColorThief Library for extracting color from images -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+    
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Initialize AOS (Animate on Scroll)
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 50,
+            });
+
+            // 2. Music Player Logic
+            const colorThief = new ColorThief();
+            const musicSection = document.getElementById('music');
+            const spotifyEmbed = document.getElementById('spotify-embed');
+            const mainAlbumArt = document.getElementById('main-album-art-display');
+            const trackItems = document.querySelectorAll('.track-item');
+
+            const updatePlayer = (trackElement) => {
+                // Get data from the clicked track
+                const spotifyUri = trackElement.dataset.spotifyUri;
+                const imgSrc = trackElement.dataset.imgSrc;
+                
+                // --- a. Update the Spotify Player and Album Art ---
+                spotifyEmbed.src = `https://open.spotify.com/embed/track/${spotifyUri.split(':')[2]}`;
+                mainAlbumArt.src = imgSrc;
+
+                // --- b. Update the active class for styling ---
+                trackItems.forEach(item => item.classList.remove('active'));
+                trackElement.classList.add('active');
+
+                // --- c. Change the background color ---
+                const imageForColor = new Image();
+                // This is needed to prevent a CORS (Cross-Origin Resource Sharing) error when using ColorThief with external images
+                imageForColor.crossOrigin = 'Anonymous';
+                imageForColor.src = imgSrc;
+
+                imageForColor.addEventListener('load', () => {
+                    const dominantColor = colorThief.getColor(imageForColor); // Returns an array [R, G, B]
+                    // We use a dark shade of the dominant color for better text readability
+                    musicSection.style.backgroundColor = `rgba(${dominantColor[0]}, ${dominantColor[1]}, ${dominantColor[2]}, 0.15)`;
+                });
+            };
+            
+            // Add click event listener to each track
+            trackItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    updatePlayer(item);
+                });
+            });
+
+            // Initialize the player with the first track on page load
+            if (trackItems.length > 0) {
+                updatePlayer(trackItems[0]);
+            }
+        });
+
+    </script>
+</body>
+</html>
